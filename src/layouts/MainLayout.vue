@@ -71,7 +71,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useProduct } from '@/composables/useProduct'
 import { useBranch } from '@/composables/useBranch'
 import { useCashRegister } from '@/composables/useCashRegister'
-import { getProducts, getCategories, getBranchInfo, getCashRegisterActive, getCustomers, getCompany, getAiModels } from '@/api/electron'
+import { getProducts, getCategories, getBranchInfo, getCashRegisterActive, getCustomers, getCompany, getAiModels, onSystemResume, onSystemSuspend } from '@/api/electron'
 import { Category, Product, Response, Branch, Company, AiModel } from '@/api/interfaces'
 import { useConfiguration } from '@/composables/useConfiguration'
 import { useDate } from '@/composables/useDate'
@@ -216,8 +216,8 @@ const resumeHandler = () => {
 
 // Register event listeners
 cleanupFunctions.push(
-  window.electron.onSystemSuspend(suspendHandler),
-  window.electron.onSystemResume(resumeHandler)
+  onSystemSuspend(suspendHandler),
+  onSystemResume(resumeHandler)
 )
 
 // Cleanup on component unmount

@@ -1,3 +1,7 @@
+import { initializeBackend } from '../index'
+
+initializeBackend()
+
 export * from './extras'
 export * from './database'
 export * from './printer'

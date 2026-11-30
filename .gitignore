@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 build
+/src-tauri/target/
 resources/images/*
 !resources/images/default.*
 

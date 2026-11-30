@@ -18,14 +18,21 @@
     "electron:builder": "electron-builder",
     "build:for:electron": "vue-tsc --noEmit && cross-env ELECTRON=true vite build",
     "app:build": "npm run prepare:dir && npm run build:for:electron && npm run electron:builder",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:dev:seed": "cross-env MITIENDA_SEED=true tauri dev",
+    "tauri:dev:no-seed": "cross-env MITIENDA_SEED=false tauri dev",
+    "tauri:build": "tauri build",
     "prepare:dir": "node ./scripts/prepare-dir.js",
     "migrate:latest": "knex migrate:latest",
     "migrate:make": "knex migrate:make"
   },
   "dependencies": {
     "@google/genai": "1.25.0",
+    "@marrionesa/plugin-power-monitor": "^0.1.0",
     "@pablotheblink/flashyjs": "^1.0.5",
     "@tabler/icons-vue": "3.34.1",
+    "@tauri-apps/api": "^2.12.4",
     "@vuelidate/core": "^2.0.3",
     "@vuelidate/validators": "^2.0.4",
     "@vuepic/vue-datepicker": "^11.0.1",
@@ -41,6 +48,7 @@
     "qrcode": "^1.5.4",
     "sharp": "^0.34.2",
     "sqlite3": "^5.1.7",
+    "tauri-plugin-thermal-printer": "^2.1.4",
     "to-words": "^4.6.0",
     "uuid": "^11.0.3",
     "vue": "^3.5.13",
@@ -48,6 +56,7 @@
     "vue3-toastify": "^0.2.8"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.12.4",
     "@types/node": "^20.14.9",
     "@typescript-eslint/parser": "^7.14.1",
     "@vitejs/plugin-vue": "^5.0.5",

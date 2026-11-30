@@ -1,0 +1,1 @@
+{"main-capability":{"identifier":"main-capability","description":"Native capabilities used by the Mitienda POS Tauri frontend.","local":true,"windows":["main"],"permissions":["thermal-printer:default"]}}
